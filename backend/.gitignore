@@ -1,0 +1,2 @@
+backend/checkpoints/llava-v1.5-7b-M2F2-Det/model-*.safetensors
+backend/utils/weights/vision_tower.pth

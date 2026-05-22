@@ -1,0 +1,54 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.zyn:detection-service >----------------------
+[INFO] Building Detection Service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ detection-service ---
+[INFO] Deleting D:\BaiduSyncdisk\IDECode\frontend\detection-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ detection-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ detection-service ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 11 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/BaiduSyncdisk/IDECode/frontend/detection-service/src/main/java/com/zyn/detection/listener/DetectionMessageListener.java:[48,13] 找不到符号
+  符号:   方法 setStartTime(java.time.LocalDateTime)
+  位置: 类型为com.zyn.common.entity.DetectionTask的变量 task
+[ERROR] /D:/BaiduSyncdisk/IDECode/frontend/detection-service/src/main/java/com/zyn/detection/listener/DetectionMessageListener.java:[71,17] 找不到符号
+  符号:   方法 setEndTime(java.time.LocalDateTime)
+  位置: 类型为com.zyn.common.entity.DetectionTask的变量 task
+[ERROR] /D:/BaiduSyncdisk/IDECode/frontend/detection-service/src/main/java/com/zyn/detection/listener/DetectionMessageListener.java:[82,17] 找不到符号
+  符号:   方法 setEndTime(java.time.LocalDateTime)
+  位置: 类型为com.zyn.common.entity.DetectionTask的变量 task
+[INFO] 3 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.221 s
+[INFO] Finished at: 2025-12-23T18:03:43+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project detection-service: Compilation failure: Compilation failure: 
+[ERROR] /D:/BaiduSyncdisk/IDECode/frontend/detection-service/src/main/java/com/zyn/detection/listener/DetectionMessageListener.java:[48,13] 找不到符号
+[ERROR]   符号:   方法 setStartTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.zyn.common.entity.DetectionTask的变量 task
+[ERROR] /D:/BaiduSyncdisk/IDECode/frontend/detection-service/src/main/java/com/zyn/detection/listener/DetectionMessageListener.java:[71,17] 找不到符号
+[ERROR]   符号:   方法 setEndTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.zyn.common.entity.DetectionTask的变量 task
+[ERROR] /D:/BaiduSyncdisk/IDECode/frontend/detection-service/src/main/java/com/zyn/detection/listener/DetectionMessageListener.java:[82,17] 找不到符号
+[ERROR]   符号:   方法 setEndTime(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.zyn.common.entity.DetectionTask的变量 task
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
