@@ -48,7 +48,7 @@ export default function VideoDetection() {
     };
 
     return (
-        <div className="animate-fade-in" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
+        <div className="page-shell animate-fade-in" style={{ maxWidth: '1200px' }}>
             <div style={{ marginBottom: '40px' }}>
                 <h2 style={{ fontSize: '2.25rem', marginBottom: '12px', fontWeight: 800 }}>
                     <span className="text-gradient">视频检测</span>
@@ -63,9 +63,10 @@ export default function VideoDetection() {
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                border: '2px dashed rgba(124, 58, 237, 0.2)',
+                border: '1px solid rgba(139, 92, 246, 0.18)',
                 position: 'relative',
-                overflow: 'hidden'
+                overflow: 'hidden',
+                background: 'radial-gradient(circle at 70% 0%, rgba(139, 92, 246, 0.18), transparent 38%), radial-gradient(circle at 20% 90%, rgba(236, 72, 153, 0.08), transparent 34%), var(--dark-gradient-panel)'
             }}>
                 {/* Background decoration */}
                 <div style={{
@@ -84,14 +85,14 @@ export default function VideoDetection() {
                         width: '140px',
                         height: '140px',
                         borderRadius: '50%',
-                        background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%)',
-                        border: '2px solid rgba(124, 58, 237, 0.2)',
+                        background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.14) 0%, rgba(236, 72, 153, 0.1) 100%)',
+                        border: '1px solid rgba(139, 92, 246, 0.28)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         marginBottom: '32px',
                         margin: '0 auto 32px',
-                        boxShadow: '0 8px 32px rgba(124, 58, 237, 0.15)'
+                        boxShadow: '0 18px 48px rgba(139, 92, 246, 0.18)'
                     }}>
                         <FileVideo size={70} style={{ color: 'var(--accent-violet)' }} />
                     </div>
@@ -104,27 +105,63 @@ export default function VideoDetection() {
                         最大文件大小: 500MB
                     </p>
 
-                    <button
-                        className="btn-primary"
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '14px 32px',
-                            fontSize: '1.1rem'
-                        }}
-                        onClick={() => setShowUploadModal(true)}
-                    >
-                        <Upload size={20} />
-                        <span>选择视频文件</span>
-                    </button>
+                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+                        <button
+                            className="btn-primary"
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '8px',
+                                padding: '14px 32px',
+                                fontSize: '1.1rem'
+                            }}
+                            onClick={() => setShowUploadModal(true)}
+                        >
+                            <Upload size={20} />
+                            <span>选择视频文件</span>
+                        </button>
+                    </div>
+
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                        gap: '12px',
+                        margin: '34px auto 0',
+                        maxWidth: '650px'
+                    }}>
+                        {['上传视频', '创建任务', '查看报告'].map((step, index) => (
+                            <div key={step} style={{
+                                padding: '12px 14px',
+                                borderRadius: '14px',
+                                background: 'rgba(255,255,255,0.035)',
+                                border: '1px solid rgba(255,255,255,0.06)',
+                                color: index === 0 ? 'var(--text-primary)' : 'var(--text-secondary)',
+                                fontSize: '0.9rem',
+                                fontWeight: 600
+                            }}>
+                                <span style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    width: '22px',
+                                    height: '22px',
+                                    marginRight: '8px',
+                                    borderRadius: '999px',
+                                    background: index === 0 ? 'var(--accent-gradient)' : 'rgba(255,255,255,0.06)',
+                                    color: '#fff',
+                                    fontSize: '0.75rem'
+                                }}>{index + 1}</span>
+                                {step}
+                            </div>
+                        ))}
+                    </div>
 
                     <div style={{
                         marginTop: '32px',
                         padding: '20px 28px',
-                        background: 'rgba(124, 58, 237, 0.05)',
-                        borderRadius: '12px',
-                        border: '1px solid rgba(124, 58, 237, 0.15)',
+                        background: 'rgba(139, 92, 246, 0.07)',
+                        borderRadius: '16px',
+                        border: '1px solid rgba(139, 92, 246, 0.16)',
                         maxWidth: '650px'
                     }}>
                         <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
@@ -140,12 +177,12 @@ export default function VideoDetection() {
             {showUploadModal && (
                 <div style={{
                     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                    background: 'rgba(0,0,0,0.7)',
-                    backdropFilter: 'blur(5px)',
+                    background: 'rgba(0,0,0,0.72)',
+                    backdropFilter: 'blur(10px)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     zIndex: 100
                 }}>
-                    <div className="glass-card" style={{ width: '500px', maxWidth: '90%', position: 'relative' }}>
+                    <div className="glass-card" style={{ width: '520px', maxWidth: '90%', position: 'relative' }}>
                         <button
                             onClick={() => setShowUploadModal(false)}
                             style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer' }}
@@ -158,20 +195,21 @@ export default function VideoDetection() {
                         {uploading ? (
                             <div style={{ textAlign: 'center', padding: '40px 0' }}>
                                 <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--accent-violet)', marginBottom: '16px' }}>{uploadProgress}%</div>
-                                <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.1)', borderRadius: '4px', overflow: 'hidden' }}>
-                                    <div style={{ width: `${uploadProgress}%`, height: '100%', background: 'var(--accent-violet)', transition: 'width 0.2s' }}></div>
+                                <div className="progress-track">
+                                    <div className="progress-fill" style={{ width: `${uploadProgress}%` }}></div>
                                 </div>
                                 <p style={{ marginTop: '16px', color: 'var(--text-muted)' }}>正在上传并创建检测任务...</p>
                             </div>
                         ) : (
                             <div
                                 style={{
-                                    border: '2px dashed rgba(255,255,255,0.2)',
-                                    borderRadius: '12px',
+                                    border: '2px dashed rgba(139, 92, 246, 0.24)',
+                                    borderRadius: '16px',
                                     padding: '40px',
                                     textAlign: 'center',
                                     cursor: 'pointer',
-                                    transition: 'border-color 0.2s'
+                                    transition: 'border-color 0.2s, background 0.2s',
+                                    background: 'rgba(255,255,255,0.025)'
                                 }}
                                 onClick={() => fileInputRef.current?.click()}
                                 onDragOver={(e) => { e.preventDefault(); e.currentTarget.style.borderColor = 'var(--accent-violet)'; }}

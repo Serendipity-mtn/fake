@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
-import { XCircle, FileVideo, Shield, Cpu, Clock, Layers, Sparkles, Activity, Crosshair, BarChart3, Fingerprint } from 'lucide-react';
+import { XCircle, FileVideo, Shield, Clock, Layers, Activity, Crosshair, BarChart3, Fingerprint } from 'lucide-react';
 import GaugeChart from './GaugeChart';
-import RadarChart from './RadarChart';
 import HeatmapOverlay from './HeatmapOverlay';
 import ForensicTimeline from './ForensicTimeline';
 
@@ -13,9 +12,8 @@ import ForensicTimeline from './ForensicTimeline';
  *   loading: boolean
  *   onClose: () => void
  *   getWebUrl: (path) => string
- *   formatModelName: (report) => string
  */
-export default function ReportDrawer({ open, report, loading, onClose, getWebUrl, formatModelName }) {
+export default function ReportDrawer({ open, report, loading, onClose, getWebUrl }) {
     const [isVisible, setIsVisible] = useState(false);
     const [isAnimating, setIsAnimating] = useState(false);
     const videoRef = useRef(null);
@@ -493,8 +491,8 @@ export default function ReportDrawer({ open, report, loading, onClose, getWebUrl
                     width: 82vw;
                     max-width: 1600px;
                     height: 100vh;
-                    background: #111111;
-                    border-left: none;
+                    background: radial-gradient(circle at 10% 0%, rgba(139, 92, 246, 0.12), transparent 32%), #111111;
+                    border-left: 1px solid rgba(255,255,255,0.06);
                     z-index: 1001;
                     display: flex;
                     flex-direction: column;
@@ -528,13 +526,13 @@ export default function ReportDrawer({ open, report, loading, onClose, getWebUrl
 
                 /* ===== HEADER ===== */
                 .drawer-header {
-                    padding: 22px 32px;
-                    border-bottom: 1px solid rgba(255,255,255,0.04);
+                    padding: 24px 34px;
+                    border-bottom: 1px solid rgba(255,255,255,0.06);
                     display: flex;
                     align-items: center;
                     gap: 16px;
                     flex-shrink: 0;
-                    background: rgba(255,255,255,0.015);
+                    background: linear-gradient(90deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.035));
                 }
                 .drawer-header-icon {
                     width: 44px;
@@ -550,7 +548,7 @@ export default function ReportDrawer({ open, report, loading, onClose, getWebUrl
                     box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
                 }
                 .drawer-title {
-                    font-size: 1.25rem;
+                    font-size: 1.32rem;
                     font-weight: 700;
                     margin: 0;
                     background: linear-gradient(135deg, #F5F5F7, #A78BFA);
@@ -570,27 +568,25 @@ export default function ReportDrawer({ open, report, loading, onClose, getWebUrl
                 .drawer-verdict {
                     margin-left: auto;
                     margin-right: 56px;
-                    padding: 8px 20px;
-                    border-radius: 10px;
+                    padding: 9px 22px;
+                    border-radius: 999px;
                     font-weight: 700;
                     font-size: 0.85rem;
                     letter-spacing: 0.3px;
+                    border: 1px solid rgba(255,255,255,0.08);
                 }
                 .verdict-fake {
-                    background: rgba(239, 68, 68, 0.1);
-                    color: #EF4444;
-                    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.15);
-                    border: none;
+                    background: rgba(239, 68, 68, 0.12);
+                    color: #F87171;
+                    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.14);
                 }
                 .verdict-uncertain {
-                    background: rgba(245, 158, 11, 0.1);
+                    background: rgba(245, 158, 11, 0.12);
                     color: #FBBF24;
-                    border: none;
                 }
                 .verdict-real {
-                    background: rgba(16, 185, 129, 0.1);
+                    background: rgba(16, 185, 129, 0.12);
                     color: #10B981;
-                    border: none;
                 }
 
                 /* ===== BODY ===== */
@@ -610,19 +606,19 @@ export default function ReportDrawer({ open, report, loading, onClose, getWebUrl
                 /* Left Pane */
                 .drawer-left {
                     flex: 1;
-                    padding: 24px 28px;
-                    border-right: 1px solid rgba(255,255,255,0.04);
+                    padding: 26px 30px;
+                    border-right: 1px solid rgba(255,255,255,0.06);
                     overflow-y: auto;
                     display: flex;
                     flex-direction: column;
                     gap: 16px;
-                    background: rgba(0,0,0,0.15);
+                    background: rgba(0,0,0,0.18);
                 }
 
                 /* Right Pane */
                 .drawer-right {
                     flex: 1;
-                    padding: 24px 28px;
+                    padding: 26px 30px;
                     overflow-y: auto;
                     display: flex;
                     flex-direction: column;
@@ -638,9 +634,9 @@ export default function ReportDrawer({ open, report, loading, onClose, getWebUrl
                     font-weight: 700;
                     text-transform: uppercase;
                     letter-spacing: 1.5px;
-                    color: #A78BFA;
-                    padding-bottom: 10px;
-                    border-bottom: 1px solid rgba(255,255,255,0.04);
+                    color: #C4B5FD;
+                    padding-bottom: 12px;
+                    border-bottom: 1px solid rgba(255,255,255,0.06);
                 }
 
                 /* Evidence Metadata */
@@ -649,9 +645,9 @@ export default function ReportDrawer({ open, report, loading, onClose, getWebUrl
                     flex-direction: column;
                     gap: 8px;
                     padding: 16px;
-                    background: rgba(255,255,255,0.025);
+                    background: rgba(255,255,255,0.035);
                     border-radius: 14px;
-                    border: none;
+                    border: 1px solid rgba(255,255,255,0.045);
                     box-shadow: var(--shadow-sm);
                 }
                 .evidence-meta-item {
@@ -668,10 +664,10 @@ export default function ReportDrawer({ open, report, loading, onClose, getWebUrl
 
                 /* ===== ANALYSIS CARDS ===== */
                 .analysis-card {
-                    background: linear-gradient(145deg, rgba(30,30,38,0.8), rgba(26,26,31,0.8));
-                    border: none;
+                    background: linear-gradient(145deg, rgba(30,30,38,0.88), rgba(26,26,31,0.86));
+                    border: 1px solid rgba(255,255,255,0.045);
                     border-radius: 16px;
-                    padding: 20px;
+                    padding: 22px;
                     transition: all 0.3s ease;
                     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
                 }

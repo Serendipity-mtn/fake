@@ -491,28 +491,30 @@ export default function History() {
             <style>{`
                 /* Container */
                 .history-container {
-                    max-width: 1400px;
+                    max-width: var(--page-max-width);
                     margin: 0 auto;
-                    padding: 0 20px;
+                    padding: 0 24px 48px;
                 }
 
                 /* Table Container */
                 .table-container {
                     padding: 0;
                     overflow: hidden;
+                    background: var(--dark-gradient-panel);
+                    border: 1px solid rgba(255,255,255,0.06);
                 }
 
                 .table-header {
                     display: grid;
                     grid-template-columns: minmax(200px, 2fr) 1fr 1fr 1fr 1fr;
-                    padding: 14px 24px;
-                    background: #13151A;
-                    border-bottom: 1px solid #1E2028;
-                    color: #3E424E;
+                    padding: 16px 24px;
+                    background: linear-gradient(90deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.045));
+                    border-bottom: 1px solid rgba(255,255,255,0.06);
+                    color: var(--text-muted);
                     font-weight: 700;
-                    font-size: 0.7rem;
+                    font-size: 0.76rem;
                     text-transform: uppercase;
-                    letter-spacing: 2px;
+                    letter-spacing: 0.8px;
                 }
 
                 .table-header .actions-col {
@@ -526,16 +528,16 @@ export default function History() {
                 .table-row {
                     display: grid;
                     grid-template-columns: minmax(200px, 2fr) 1fr 1fr 1fr 1fr;
-                    padding: 12px 24px;
-                    border-bottom: 1px solid #1E2028;
+                    padding: 14px 24px;
+                    border-bottom: 1px solid rgba(255,255,255,0.045);
                     align-items: center;
-                    font-size: 0.85rem;
-                    transition: all 0.15s ease;
+                    font-size: 0.9rem;
+                    transition: all 0.2s ease;
                 }
 
                 .table-row:hover {
-                    background: rgba(0, 255, 65, 0.02);
-                    border-left: 2px solid #00FF41;
+                    background: rgba(139, 92, 246, 0.055);
+                    border-left: 2px solid var(--accent-violet);
                     padding-left: 22px;
                 }
 
@@ -549,21 +551,21 @@ export default function History() {
                 .file-icon {
                     width: 40px;
                     height: 40px;
-                    border-radius: 4px;
-                    background: rgba(0, 255, 65, 0.06);
-                    border: 1px solid rgba(0, 255, 65, 0.15);
+                    border-radius: 12px;
+                    background: rgba(139, 92, 246, 0.1);
+                    border: 1px solid rgba(139, 92, 246, 0.18);
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     flex-shrink: 0;
-                    color: #00FF41;
+                    color: var(--accent-violet-light);
                     position: relative;
                     overflow: hidden;
                 }
                 
                 .file-thumbnail {
                     padding: 0;
-                    border: 1px solid #1E2028;
+                    border: 1px solid rgba(255,255,255,0.08);
                 }
 
                 .file-name {
@@ -571,9 +573,8 @@ export default function History() {
                     overflow: hidden;
                     text-overflow: ellipsis;
                     white-space: nowrap;
-                    color: #E0E2E8;
-                    font-family: 'JetBrains Mono', monospace;
-                    font-size: 0.82rem;
+                    color: var(--text-primary);
+                    font-size: 0.9rem;
                 }
 
                 .text-muted {
@@ -582,60 +583,56 @@ export default function History() {
 
                 /* Status / Result Badges */
                 .status-badge {
-                    padding: 5px 12px;
-                    border-radius: 2px;
-                    font-size: 0.72rem;
+                    padding: 6px 12px;
+                    border-radius: 999px;
+                    font-size: 0.76rem;
                     font-weight: 700;
                     display: inline-flex;
                     align-items: center;
                     gap: 5px;
-                    text-transform: uppercase;
-                    letter-spacing: 1px;
-                    font-family: 'JetBrains Mono', monospace;
+                    letter-spacing: 0.2px;
+                    white-space: nowrap;
                 }
 
                 .status-pending {
-                    background: rgba(255, 184, 0, 0.08);
-                    color: #FFB800;
-                    border: 1px solid rgba(255, 184, 0, 0.25);
+                    background: rgba(245, 158, 11, 0.1);
+                    color: #FBBF24;
+                    border: 1px solid rgba(245, 158, 11, 0.22);
                 }
 
                 .status-real {
-                    background: rgba(0, 255, 65, 0.06);
-                    color: #00FF41;
-                    border: 1px solid rgba(0, 255, 65, 0.2);
-                    text-shadow: 0 0 6px rgba(0, 255, 65, 0.2);
+                    background: rgba(16, 185, 129, 0.1);
+                    color: var(--success);
+                    border: 1px solid rgba(16, 185, 129, 0.22);
                 }
 
                 .status-fake {
-                    background: rgba(255, 0, 60, 0.1);
-                    color: #FF003C;
-                    border: 1px solid rgba(255, 0, 60, 0.3);
-                    box-shadow: 0 0 10px rgba(255, 0, 60, 0.15);
+                    background: rgba(239, 68, 68, 0.12);
+                    color: #F87171;
+                    border: 1px solid rgba(239, 68, 68, 0.28);
+                    box-shadow: 0 0 18px rgba(239, 68, 68, 0.1);
                     animation: breatheRed 2s ease-in-out infinite;
                 }
 
                 @keyframes breatheRed {
                     0%, 100% {
-                        box-shadow: 0 0 6px rgba(255, 0, 60, 0.15);
-                        text-shadow: 0 0 4px rgba(255, 0, 60, 0.3);
+                        box-shadow: 0 0 8px rgba(239, 68, 68, 0.12);
                     }
                     50% {
-                        box-shadow: 0 0 16px rgba(255, 0, 60, 0.35);
-                        text-shadow: 0 0 10px rgba(255, 0, 60, 0.6);
+                        box-shadow: 0 0 18px rgba(239, 68, 68, 0.24);
                     }
                 }
 
                 .status-failed {
-                    background: rgba(255, 0, 60, 0.06);
-                    color: #FF003C;
-                    border: 1px solid rgba(255, 0, 60, 0.15);
+                    background: rgba(239, 68, 68, 0.08);
+                    color: #F87171;
+                    border: 1px solid rgba(239, 68, 68, 0.18);
                 }
 
                 /* Monospace data cells */
                 .data-mono {
                     font-family: 'JetBrains Mono', 'Fira Code', monospace;
-                    color: #8B8F9A;
+                    color: var(--text-secondary);
                     font-size: 0.82rem;
                     letter-spacing: 0.3px;
                 }
@@ -649,33 +646,33 @@ export default function History() {
                 }
 
                 .btn-view {
-                    padding: 6px 14px;
-                    font-size: 0.78rem;
+                    padding: 8px 15px;
+                    font-size: 0.82rem;
                     font-weight: 700;
-                    background: #00FF41;
-                    color: #0A0A0C;
+                    background: var(--accent-gradient);
+                    color: #fff;
                     border: none;
-                    border-radius: 2px;
+                    border-radius: 10px;
                     cursor: pointer;
-                    transition: all 0.15s ease;
+                    transition: all 0.2s ease;
                     white-space: nowrap;
-                    letter-spacing: 0.5px;
-                    text-transform: uppercase;
+                    box-shadow: var(--shadow-control);
                 }
 
                 .btn-view:hover {
-                    box-shadow: 0 0 12px rgba(0, 255, 65, 0.3);
+                    transform: translateY(-1px);
+                    box-shadow: var(--shadow-glow-strong);
                 }
 
                 .btn-delete {
-                    background: transparent;
-                    border: none;
-                    color: #FF003C;
+                    background: rgba(239, 68, 68, 0.06);
+                    border: 1px solid rgba(239, 68, 68, 0.1);
+                    color: #F87171;
                     cursor: pointer;
-                    opacity: 0.5;
-                    transition: all 0.15s ease;
-                    padding: 6px;
-                    border-radius: 2px;
+                    opacity: 0.72;
+                    transition: all 0.2s ease;
+                    padding: 7px;
+                    border-radius: 10px;
                     display: flex;
                     align-items: center;
                     gap: 4px;
@@ -683,7 +680,8 @@ export default function History() {
 
                 .btn-delete:hover {
                     opacity: 1;
-                    background: rgba(255, 0, 60, 0.08);
+                    background: rgba(239, 68, 68, 0.12);
+                    border-color: rgba(239, 68, 68, 0.2);
                 }
 
                 /* Mobile Cards */
@@ -694,11 +692,12 @@ export default function History() {
                 .mobile-card {
                     padding: 16px;
                     border-bottom: 1px solid rgba(255,255,255,0.05);
+                    background: rgba(255,255,255,0.018);
                     transition: background 0.2s;
                 }
 
                 .mobile-card:hover {
-                    background: rgba(255,255,255,0.02);
+                    background: rgba(139,92,246,0.05);
                 }
 
                 .mobile-card-header {
@@ -747,7 +746,7 @@ export default function History() {
                     justify-content: center;
                     align-items: center;
                     gap: 16px;
-                    border-top: 1px solid rgba(255,255,255,0.05);
+                    border-top: 1px solid rgba(255,255,255,0.06);
                 }
 
                 .btn-pagination {

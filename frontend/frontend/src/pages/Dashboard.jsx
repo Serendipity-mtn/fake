@@ -37,45 +37,33 @@ export default function Dashboard() {
     ];
 
     return (
-        <div className="animate-fade-in">
+        <div className="page-shell animate-fade-in">
             {/* Hero Section */}
             <div style={{
                 marginBottom: '48px',
                 position: 'relative',
                 borderRadius: '24px',
                 overflow: 'hidden',
-                background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%)',
-                border: '1px solid rgba(255, 255, 255, 0.05)',
-                padding: '48px'
+                background: 'var(--dark-gradient-hero)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                padding: '48px',
+                boxShadow: 'var(--shadow-card)'
             }}>
                 <div style={{ position: 'relative', zIndex: 10 }}>
-                    <div style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        padding: '6px 16px',
-                        borderRadius: '20px',
-                        background: 'rgba(124, 58, 237, 0.1)',
-                        border: '1px solid rgba(124, 58, 237, 0.2)',
-                        marginBottom: '24px'
-                    }}>
-                        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#7c3aed', boxShadow: '0 0 10px #7c3aed' }}></span>
-                        <span style={{ color: '#a78bfa', fontSize: '0.9rem', fontWeight: 500 }}>AI 驱动的核心引擎 V2.0 已上线</span>
-                    </div>
                     <h1 style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '16px', lineHeight: '1.2' }}>
                         欢迎回来, <span className="text-gradient">{user.username}</span>
                     </h1>
                     <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '600px', marginBottom: '32px', lineHeight: '1.6' }}>
                         您的全方位多模态内容安全检测平台已准备就绪。立即开始新的检测任务，或查看最近的分析报告。
                     </p>
-                    <div style={{ display: 'flex', gap: '16px' }}>
+                    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
                         <button className="btn-primary hover-lift btn-glow" onClick={() => navigate('/videos')} style={{ padding: '14px 32px', fontSize: '1.05rem' }}>
                             <Upload size={20} style={{ marginRight: '8px' }} />
                             开始视频检测
                         </button>
                         <button className="hover-lift" style={{
                             padding: '14px 32px',
-                            background: 'rgba(255, 255, 255, 0.05)',
+                            background: 'rgba(255, 255, 255, 0.045)',
                             border: '1px solid rgba(255, 255, 255, 0.1)',
                             borderRadius: '12px',
                             color: 'var(--text-primary)',
@@ -96,13 +84,13 @@ export default function Dashboard() {
                 </div>
 
                 {/* Decorative Background Elements */}
-                <div style={{ position: 'absolute', top: '-20%', right: '-10%', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%)', filter: 'blur(60px)' }}></div>
-                <div style={{ position: 'absolute', bottom: '-20%', left: '20%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%)', filter: 'blur(40px)' }}></div>
+                <div style={{ position: 'absolute', top: '-20%', right: '-10%', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, transparent 70%)', filter: 'blur(60px)' }}></div>
+                <div style={{ position: 'absolute', bottom: '-20%', left: '20%', width: '420px', height: '420px', background: 'radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%)', filter: 'blur(44px)' }}></div>
             </div>
 
             {/* Stats Grid */}
             <h3 style={{ fontSize: '1.25rem', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Activity size={20} color="var(--accent-blue)" />
+                <Activity size={20} color="var(--accent-violet-light)" />
                 系统概览
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px', marginBottom: '48px' }}>
@@ -111,7 +99,9 @@ export default function Dashboard() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '20px',
-                        cursor: 'default'
+                        cursor: 'default',
+                        minHeight: '112px',
+                        padding: '26px'
                     }}
                     >
                         <div style={{
@@ -164,9 +154,9 @@ export default function Dashboard() {
                     display: 'grid',
                     gridTemplateColumns: '2fr 1.5fr 1fr 1fr 1fr',
                     padding: '20px 32px',
-                    background: 'rgba(255,255,255,0.02)',
-                    borderBottom: '1px solid rgba(255,255,255,0.05)',
-                    color: 'var(--text-muted)',
+                        background: 'linear-gradient(90deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.035))',
+                        borderBottom: '1px solid rgba(255,255,255,0.06)',
+                        color: 'var(--text-muted)',
                     fontSize: '0.85rem',
                     fontWeight: 600,
                     textTransform: 'uppercase',
@@ -210,7 +200,7 @@ export default function Dashboard() {
                             display: 'grid',
                             gridTemplateColumns: '2fr 1.5fr 1fr 1fr 1fr',
                             padding: '20px 32px',
-                            borderBottom: '1px solid rgba(255,255,255,0.02)',
+                            borderBottom: '1px solid rgba(255,255,255,0.04)',
                             alignItems: 'center',
                             fontSize: '0.95rem',
                             transition: 'background 0.2s'
@@ -223,11 +213,12 @@ export default function Dashboard() {
                                     width: '40px',
                                     height: '40px',
                                     borderRadius: '10px',
-                                    background: 'rgba(37, 99, 235, 0.1)',
+                                    background: 'rgba(139, 92, 246, 0.1)',
+                                    border: '1px solid rgba(139, 92, 246, 0.16)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    color: 'var(--accent-blue)'
+                                    color: 'var(--accent-violet-light)'
                                 }}>
                                     <FileVideo size={20} />
                                 </div>
@@ -252,12 +243,12 @@ export default function Dashboard() {
                                     alignItems: 'center',
                                     gap: '6px',
                                     padding: '6px 12px',
-                                    borderRadius: '6px',
+                                    borderRadius: '999px',
                                     background: 'rgba(16, 185, 129, 0.1)',
                                     color: 'var(--success)',
                                     fontSize: '0.8rem',
                                     fontWeight: 600,
-                                    border: '1px solid rgba(16, 185, 129, 0.2)'
+                                    border: '1px solid rgba(16, 185, 129, 0.22)'
                                 }}>
                                     <CheckCircle size={12} />
                                     已完成

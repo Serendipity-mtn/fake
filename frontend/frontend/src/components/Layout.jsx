@@ -1,6 +1,5 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import client from '../api/client';
-import { LogOut, Activity, LayoutDashboard, FileVideo, ShieldAlert, Image as ImageIcon, History as HistoryIcon, Sparkles, Upload } from 'lucide-react';
+import { LogOut, LayoutDashboard, FileVideo, ShieldAlert, Image as ImageIcon, History as HistoryIcon } from 'lucide-react';
 
 export default function Layout() {
     const navigate = useNavigate();
@@ -23,26 +22,33 @@ export default function Layout() {
     ];
 
     return (
-        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#111111' }}>
+        <div style={{
+            minHeight: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            background: 'radial-gradient(circle at 18% 0%, rgba(139, 92, 246, 0.12), transparent 28%), radial-gradient(circle at 82% 12%, rgba(236, 72, 153, 0.08), transparent 28%), #111111'
+        }}>
             {/* Header */}
             <header style={{
-                background: 'rgba(17, 17, 17, 0.85)',
+                background: 'rgba(17, 17, 17, 0.78)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
-                borderBottom: '1px solid rgba(255,255,255,0.04)',
+                borderBottom: '1px solid rgba(255,255,255,0.06)',
                 position: 'sticky',
                 top: 0,
                 zIndex: 1000,
-                boxShadow: '0 4px 24px rgba(0, 0, 0, 0.3)'
+                boxShadow: '0 10px 32px rgba(0, 0, 0, 0.32)'
             }}>
                 <div style={{
                     maxWidth: '1400px',
                     margin: '0 auto',
-                    padding: '0 24px',
+                    padding: '10px 24px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    height: '64px'
+                    gap: '20px',
+                    minHeight: '68px',
+                    flexWrap: 'wrap'
                 }}>
                     {/* Brand */}
                     <div style={{
@@ -77,7 +83,14 @@ export default function Layout() {
                     </div>
 
                     {/* Navigation */}
-                    <nav style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <nav style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '6px',
+                        flex: '1 1 520px',
+                        flexWrap: 'wrap'
+                    }}>
                         {navItems.map((item) => (
                             <NavItem
                                 key={item.path}
@@ -93,9 +106,10 @@ export default function Layout() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         <div style={{
                             padding: '8px 16px',
-                            background: 'rgba(255,255,255,0.04)',
-                            borderRadius: '12px',
-                            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.03)',
+                            background: 'linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.025))',
+                            border: '1px solid rgba(255,255,255,0.06)',
+                            borderRadius: '14px',
+                            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)',
                         }}>
                             <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#F5F5F7' }}>
                                 {user.username}
@@ -144,15 +158,16 @@ export default function Layout() {
             {/* Main Content */}
             <main style={{
                 flex: 1,
-                minHeight: 'calc(100vh - 64px - 36px)'
+                minHeight: 'calc(100vh - 68px - 36px)',
+                padding: '32px 0 44px'
             }}>
                 <Outlet />
             </main>
 
             {/* Footer — Terminal Status Bar */}
             <footer style={{
-                background: 'rgba(17, 17, 17, 0.9)',
-                borderTop: '1px solid rgba(255,255,255,0.04)',
+                background: 'rgba(17, 17, 17, 0.82)',
+                borderTop: '1px solid rgba(255,255,255,0.05)',
                 marginTop: 'auto',
             }}>
                 <div style={{
@@ -162,11 +177,13 @@ export default function Layout() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    gap: '16px',
+                    flexWrap: 'wrap',
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: '0.68rem',
                     letterSpacing: '0.3px',
                 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: '#52525B' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: '#52525B', flexWrap: 'wrap' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <span style={{
                                 width: '6px', height: '6px', borderRadius: '50%',
@@ -188,7 +205,7 @@ export default function Layout() {
                             <span style={{ color: '#A78BFA' }}>42%</span>
                         </span>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: '#52525B' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', color: '#52525B', flexWrap: 'wrap' }}>
                         <span>
                             <span style={{ color: '#71717A' }}>E2E加密:</span>{' '}
                             <span style={{ color: '#10B981' }}>ON</span>
@@ -210,18 +227,19 @@ function NavItem({ icon, label, active, onClick }) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '7px',
-                padding: '9px 18px',
-                borderRadius: '10px',
+                padding: '9px 16px',
+                borderRadius: '12px',
                 textDecoration: 'none',
                 color: active ? 'white' : '#71717A',
                 fontWeight: active ? 600 : 500,
                 fontSize: '0.9rem',
                 transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                 position: 'relative',
-                border: 'none',
-                background: active ? 'linear-gradient(135deg, #8B5CF6, #EC4899)' : 'transparent',
+                border: active ? '1px solid rgba(255,255,255,0.08)' : '1px solid transparent',
+                background: active ? 'linear-gradient(135deg, #8B5CF6, #EC4899)' : 'rgba(255,255,255,0.015)',
                 boxShadow: active ? '0 4px 16px rgba(139, 92, 246, 0.3)' : 'none',
                 cursor: 'pointer',
+                whiteSpace: 'nowrap'
             }}
             onMouseEnter={(e) => {
                 if (!active) {

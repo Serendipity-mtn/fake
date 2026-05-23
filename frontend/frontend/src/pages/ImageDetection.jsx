@@ -108,7 +108,7 @@ export default function ImageDetection() {
     };
 
     return (
-        <div className="animate-fade-in" style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 20px' }}>
+        <div className="page-shell animate-fade-in">
             <div style={{ marginBottom: '40px' }}>
                 <h2 style={{ fontSize: '2.25rem', marginBottom: '12px', fontWeight: 800 }}>
                     <span className="text-gradient">图片检测</span>
@@ -116,13 +116,22 @@ export default function ImageDetection() {
                 <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem' }}>上传图片进行深度伪造（Deepfake）或 AIGC 生成内容检测</p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '32px', alignItems: 'stretch' }}>
 
                 {/* Upload Area */}
-                <div className="glass-card" onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '500px', border: dragOver ? '2px dashed var(--accent-violet)' : '2px dashed rgba(255,255,255,0.1)', background: dragOver ? 'rgba(124, 58, 237, 0.1)' : undefined, transition: 'all 0.3s ease' }}>
+                <div className="glass-card" onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop} style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minHeight: '500px',
+                    border: dragOver ? '2px dashed var(--accent-violet)' : '1px solid rgba(139, 92, 246, 0.18)',
+                    background: dragOver ? 'rgba(139, 92, 246, 0.12)' : 'radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.14), transparent 42%), var(--dark-gradient-panel)',
+                    transition: 'all 0.3s ease'
+                }}>
                     {preview ? (
                         <div style={{ width: '100%', height: '100%', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-                            <img src={preview} alt="Preview" style={{ maxWidth: '100%', maxHeight: '450px', borderRadius: '8px' }} />
+                            <img src={preview} alt="Preview" style={{ maxWidth: '100%', maxHeight: '450px', borderRadius: '14px', boxShadow: '0 16px 44px rgba(0,0,0,0.35)' }} />
                             <button
                                 onClick={resetForm}
                                 style={{
@@ -146,7 +155,7 @@ export default function ImageDetection() {
                         </div>
                     ) : (
                         <>
-                            <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(6, 182, 212, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
+                            <div style={{ width: '92px', height: '92px', borderRadius: '26px', background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.1))', border: '1px solid rgba(139, 92, 246, 0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px', boxShadow: 'var(--shadow-control)' }}>
                                 <ImageIcon size={40} color="var(--accent-violet)" />
                             </div>
                             <h3 style={{ marginBottom: '12px' }}>点击或拖拽上传图片</h3>
@@ -165,7 +174,7 @@ export default function ImageDetection() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
 
                     {/* Detection Mode Selector */}
-                    <div className="glass-card">
+                    <div className="glass-card" style={{ padding: '28px' }}>
                         <h3 style={{ marginBottom: '20px', fontSize: '1.1rem', fontWeight: 700 }}>检测模式</h3>
                         <div style={{ display: 'flex', gap: '12px' }}>
                             <button
@@ -176,7 +185,7 @@ export default function ImageDetection() {
                                     flex: 1,
                                     padding: '16px 20px',
                                     borderRadius: '12px',
-                                    border: detectionMode === 'standard' ? 'none' : '1px solid rgba(255,255,255,0.1)',
+                                    border: detectionMode === 'standard' ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(255,255,255,0.1)',
                                     background: detectionMode === 'standard'
                                         ? 'linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-blue) 100%)'
                                         : 'rgba(255,255,255,0.02)',
@@ -199,7 +208,7 @@ export default function ImageDetection() {
                                     flex: 1,
                                     padding: '16px 20px',
                                     borderRadius: '12px',
-                                    border: detectionMode === 'aigc' ? 'none' : '1px solid rgba(255,255,255,0.1)',
+                                    border: detectionMode === 'aigc' ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(255,255,255,0.1)',
                                     background: detectionMode === 'aigc'
                                         ? 'linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-blue) 100%)'
                                         : 'rgba(255,255,255,0.02)',
@@ -218,9 +227,9 @@ export default function ImageDetection() {
                         <div style={{
                             marginTop: '16px',
                             padding: '12px 16px',
-                            background: 'rgba(124, 58, 237, 0.05)',
-                            border: '1px solid rgba(124, 58, 237, 0.1)',
-                            borderRadius: '8px'
+                            background: 'rgba(139, 92, 246, 0.07)',
+                            border: '1px solid rgba(139, 92, 246, 0.14)',
+                            borderRadius: '12px'
                         }}>
                             <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
                                 <Sparkles size={14} style={{ verticalAlign: 'middle', marginRight: '6px', color: 'var(--accent-violet)' }} />
@@ -238,8 +247,8 @@ export default function ImageDetection() {
                         {analyzing && (
                             <div style={{ marginBottom: '16px' }}>
                                 <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--accent-violet)', marginBottom: '8px' }}>{uploadProgress}%</div>
-                                <div style={{ width: '100%', height: '6px', background: 'rgba(255,255,255,0.1)', borderRadius: '3px', overflow: 'hidden' }}>
-                                    <div style={{ width: `${uploadProgress}%`, height: '100%', background: 'var(--accent-violet)', transition: 'width 0.2s' }}></div>
+                                <div className="progress-track" style={{ height: '7px' }}>
+                                    <div className="progress-fill" style={{ width: `${uploadProgress}%` }}></div>
                                 </div>
                             </div>
                         )}
@@ -269,7 +278,9 @@ export default function ImageDetection() {
                     {result && (
                         <div className="glass-card animate-fade-in" style={{
                             borderLeft: `4px solid ${result.success ? 'var(--success)' : 'var(--danger)'}`,
-                            background: result.success ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)'
+                            background: result.success
+                                ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(139, 92, 246, 0.035))'
+                                : 'linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(139, 92, 246, 0.035))'
                         }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
                                 {result.success ? <CheckCircle size={32} color="var(--success)" /> : <AlertCircle size={32} color="var(--danger)" />}
@@ -282,12 +293,12 @@ export default function ImageDetection() {
                             </div>
 
                             {result.success && result.taskId && (
-                                <div style={{ background: 'rgba(0,0,0,0.2)', padding: '16px', borderRadius: '8px' }}>
+                                <div style={{ background: 'rgba(0,0,0,0.22)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                                         <span style={{ color: 'var(--text-muted)' }}>任务 ID</span>
                                         <span style={{ fontWeight: 600, fontSize: '0.85rem', fontFamily: 'monospace' }}>{result.taskId}</span>
                                     </div>
-                                    <div style={{ marginTop: '12px', padding: '12px', background: 'rgba(6, 182, 212, 0.1)', borderRadius: '6px', fontSize: '0.9rem' }}>
+                                    <div style={{ marginTop: '12px', padding: '12px', background: 'rgba(139, 92, 246, 0.1)', border: '1px solid rgba(139, 92, 246, 0.14)', borderRadius: '10px', fontSize: '0.9rem' }}>
                                         <p style={{ margin: 0 }}>💡 检测任务已提交，请稍后在"历史记录"页面查看结果</p>
                                     </div>
                                 </div>
